@@ -1,3 +1,10 @@
+> **Correction (December 2026): the LIGO ringdown results in this repository are not measurements.**
+> `data/ligo_ringdown_38events.csv`, and every result based on it (β = 0.931, and the significances quoted as 13.8σ, 20.9σ
+> or 12.5σ), come from a numerical simulation in which β ≈ 0.95 was an input. No detector strain was analysed. This README,
+> the releases and the papers wrongly describe these values as fits to LIGO/Virgo data from GWOSC. Only the event names and
+> catalogue parameters (masses, spins, distances) are real. The IonQ and Quantinuum rows below are noise-model simulations
+> too. Please do not use or cite these results. A closing version with a full list of corrections is in preparation.
+
 # The Impedance of Information
 
 ### One Möbius Coordinate for Decoherence, Entropy and Extractable Work
@@ -43,9 +50,9 @@ I establish that the degradation functional $D(\gamma) = L[1 - \exp(-(\gamma/\ta
 | Platform | β | σ(β) | Significance |
 |----------|---|------|--------------|
 | **IBM Quantum** | 0.852 | ±0.028 | 5.2σ from β=1 |
-| **LIGO GWTC-1/2/3** | 0.931 | ±0.003 | 13.8σ from β=1 |
-| IonQ | 0.94 | ±0.02 | — |
-| Quantinuum | 0.97 | ±0.01 | — |
+| ~~LIGO GWTC-1/2/3~~ (simulated; retracted) | ~~0.931~~ | ~~±0.003~~ | none: not a measurement |
+| IonQ (simulated) | 0.94 | ±0.02 | — |
+| Quantinuum (simulated) | 0.97 | ±0.01 | — |
 | Simulation | 1.00 | ±0.001 | Theoretical limit |
 
 ### Theoretical Contributions
@@ -73,7 +80,7 @@ sdf-decoherence-paper/
 │   └── SDF_Universal_Decoherence_Becerra_Daly.pdf   # Full manuscript (40 pp)
 ├── data/
 │   ├── ibm_quantum_fits.csv           # IBM Quantum hardware (42 configurations)
-│   ├── ligo_ringdown_38events.csv     # LIGO GWTC-1/2/3 ringdown (38 BBH events)
+│   ├── ligo_ringdown_38events.csv     # SIMULATED ringdown fits, retracted (38 event names)
 │   ├── ligo_catalog_full.csv          # Full GWTC catalog with physical parameters
 │   ├── cross_platform_validation.csv  # β measurements across 5 platforms
 │   └── lindblad_derivation_results.csv # Theoretical β-α values
@@ -100,8 +107,8 @@ sdf-decoherence-paper/
 
 ### LIGO Gravitational Waves (`data/ligo_ringdown_38events.csv`)
 
-- **Source:** GWTC-1, GWTC-2, GWTC-2.1, GWTC-3 catalogs via GWOSC
-- **Contents:** 38 binary black hole merger events with ringdown analysis
+- **Source:** **a numerical simulation, not GWOSC strain data (retracted, December 2026).** Only the event names and catalogue parameters are real
+- **Contents:** simulated ringdown fits under the names of 38 binary black hole mergers
 - **Columns:** `event_name`, `beta`, `beta_err`, `tau`, `tau_err`, `r_squared`, `chi2_dof`, `delta_aic`, `snr`, `mass_1_msun`, `mass_2_msun`, `mass_final_msun`, `spin_final`, `distance_mpc`, `catalog`
 
 ### Cross-Platform Validation (`data/cross_platform_validation.csv`)
