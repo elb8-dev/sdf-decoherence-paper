@@ -1,0 +1,107 @@
+{
+  "id": "PREREG-CLOSURE-CHI2MIN-001",
+  "sealed_at": "2026-12-21, after the owner's review and OK",
+  "title": "Analysis plan for the closing version (WP2a): the chi2_min test of the real-rate mixture null on P31 and on public TCSPC data (K6)",
+  "context": "The closing version v3.0.0 (docs/PLAN_2026-12-21_CLOSURE_PAPER.md) reports one test, on two kinds of data. The test asks whether a measured decay curve is a positive mixture of real-rate exponentials (K2). The worked examples are P31 (K4) and public luminescence decays (K6). The statistic was chosen in WP1 (docs/PRIORART_2026-12-21_WP1_CLOSURE_CHECKS.md section 2) and the null was narrowed there (section 5.3). This plan fixes every analysis choice before chi2_min is computed on any data.",
+  "question": "Per curve: is the measured decay compatible, within its noise, with C(t) = integral of exp(-lambda t) d mu(lambda), mu >= 0 on [0, infinity], i.e. with a positive mixture of real-rate (purely dissipative) decays? Per data set: do the arms or classes that should be accepted (controls) pass, and what do the others give?",
+  "theory": {
+    "null_class": "H0: a positive mixture of real-rate exponential decays, including a non-negative constant (rate 0) and an arbitrarily fast component (rate infinity). Detunings are NOT in the class: with detunings a Gaussian decay is a classical mixture (inhomogeneous broadening), so a refutation of H0 says nothing about quantumness (WP1 report section 5.3).",
+    "grid_form": "On an arithmetic grid t_k = t_0 + k*Delta, k = 0..K, the sampled values c_k = C(t_k) satisfy H0 exactly when (c_0..c_K) is a Hausdorff moment sequence on [0,1] (x = exp(-lambda*Delta)). For even K = 2n: H = [c_(i+j)]_(i,j=0..n) is PSD and L = [c_(i+j+1) - c_(i+j+2)]_(i,j=0..n-1) is PSD. Every grid in this plan has an odd number of points, so K is always even.",
+    "checked_before_drafting": "On exact model sequences (no data; scratch script hausdorff_check_py.py, 2026-12-21): 2,000 random positive mixtures, including atoms at x = 1 and x = 0, give min normalised eigenvalue >= -1.0e-15 (round-off); exp(-t^2) violates H and L and also fails log-convexity and the pairwise test; c(t) = exp(-t) - 0.10 exp(-2t) + 0.5 exp(-3t) on t = 0.25k, k = 0..12, is monotone, log-convex and passes the pairwise test, but min eig(H)/max|c| = -2.58e-4 (outside the cone); a curve convolved with a compact positive IRF stays in the cone on its tail (-5.7e-17), and a 2 % exponential IRF tail leaves a violation of -4.5e-5.",
+    "hierarchy_to_state": "CM (this test) is strictly inside log-convexity (which contains the pairwise test C(s+u) >= C(s)C(u)), which is strictly inside |C| non-increasing (= CP-divisibility = BLP for pure dephasing)."
+  },
+  "prediction": {
+    "P31_echo": "REFUTED in a majority of the 20 qubits. Basis: the published NNLS (200 rates) gives chi2/dof 12.43 and 17/20 refuted, and chi2_min <= chi2_NNLS, so this test can only weaken that verdict.",
+    "P31_t1ref": "Accepted in at least 19 of 20 qubits (published NNLS chi2/dof 0.99, 19/20 compatible).",
+    "P31_t1ref_shuf": "Accepted in at least 19 of 20 qubits (the same channel, random submission order, 8,192 shots).",
+    "K6_class1_single_dyes": "Accepted in at least 24 of 25 files.",
+    "K6_class2_dye_mixtures": "Accepted in all 5 files. Two non-interacting dyes in solution are a positive mixture by construction.",
+    "K6_class3_NADH_and_tissue": "Accepted, on the reasoning that autofluorescence is a superposition of independent emitters. This is the weakest prediction in the plan, stated so that it can fail."
+  },
+  "admission_criteria": {
+    "P31_data": {
+      "files": {
+        "output/phase31_gram_on_hardware/RAW_20260825T224207Z.json.gz": "sha256 7aaa7edb73f661ddaf82cae58ac00847e4873e4b33fb7ec130a447cde7488e5d",
+        "output/phase31_gram_on_hardware/DRIFT_RAW_20260825T225421Z.json.gz": "sha256 25c71637600eccec2f9123f347a8fc8045ee0caf534a32dabe635167698ef172"
+      },
+      "arms_tested": ["echo", "t1ref", "t1ref_shuf (DRIFT_RAW)"],
+      "arm_excluded": "ramsey. It is outside the null class: detuning is present (17/20 qubits change sign; median detuning 5.83 kHz). It is reported as a description only and not tested.",
+      "curves": "One curve per qubit and arm. 20 qubits, never averaged (P31 observable_definition). 13 delays per arm, arithmetic grid (delay_grid_is_arithmetic = True), so K = 12 and n = 6 (H is 7x7, L is 6x6).",
+      "observable_primary": "Exactly P31's: echo C(t) = Z(t)/A with A = Z(0) of the same arm and qubit; t1ref and t1ref_shuf C(t) = (A - Z(t))/(2A) with A = -Z(0). Z = (N0 - N1)/N on that qubit. c_0 = 1 by construction and is imposed as an equality in the fit.",
+      "observable_robustness": "The same, with a free constant offset b of either sign: H0' = there exists b such that (c - b) is in the cone. This covers an unknown readout offset. L does not depend on b.",
+      "noise": "Binomial: var(Z_k) = (1 - Z_k^2)/N_k with N_k the shots of that circuit. The covariance of c_1..c_12 is propagated by the delta method, including the noise of A (shared by all points of a curve, so the covariance is dense).",
+      "exclusions": "A curve is excluded (and recorded) only if A <= 0.5, or if any N_k = 0. No other exclusion may be added after computing the statistic."
+    },
+    "K6_data": {
+      "source": "Zenodo 10.5281/zenodo.492872, Data.zip (1.24 MB, CC BY 4.0), Lagarto, Hares, Dunsby, French, J. Fluoresc. 27, 1643-1654 (2017), doi:10.1007/s10895-017-2101-7. Downloaded only after the owner approves. Its sha256 is recorded at download, and files are read straight from the zip.",
+      "classes": {
+        "class1_single_dyes": "Table 1/TCSPC/Sample_MA_{Coumarin 153, Coumarin 307, Coumarin 314, Coumarin 6, Fluorescein} - {1..5}.txt (25 files). IRF: Table 1/TCSPC/Scatterer_MA_Ludox.txt",
+        "class2_dye_mixtures": "Figure 7/TCSPC/C6(p%)-C307(q%).txt for (p, q) = (100, 0), (75, 25), (50, 50), (25, 75), (0, 100) (5 files). The two endpoints are single dyes and serve as this class's own matched control. No TCSPC IRF in this folder.",
+        "class3_NADH": "Figure 5/TCSPC/Sample_V_NADH {25..45}.txt (11 files; one file name has a stray space, 'Sample_V_NADH 25 .txt'). IRF: Figure 5/TCSPC/Sample_V_IRF.txt",
+        "class3_tissue": "Figure 8/TCSPC/Sample_MA_pos_{1..19}_{1..3}.txt (57 files). IRF: Figure 8/TCSPC/Scatterer_MA_irf.txt",
+        "not_used": "All 'Low-cost FPGA' folders (frequency-domain data, not TCSPC); Figures 3, 4 and 6."
+      },
+      "parsing": "The last numeric column of each line is the counts, and non-numeric header lines are skipped. A file is INADMISSIBLE (recorded) if it has fewer than 256 bins, any negative count, or any count that is not an integer within 1e-6. Non-integer or negative values would mean processed data, for which Poisson variances do not hold.",
+      "tail_window": "t_peak = the bin with the maximum count. Primary start: the first bin after t_peak whose count is <= 0.5 x the peak count. Robustness start: <= 0.2 x the peak count. End: the last bin of the record minus 5 % of the record length (edge non-linearity).",
+      "rebinning": "The window is split into M equal blocks of whole bins (the remainder bins at the end are dropped) and counts are summed per block. Summing bins preserves H0. M = 25 (K = 24) if every block has >= 100 counts; otherwise the largest of 21, 17, 13 for which it holds; otherwise the file is INADMISSIBLE (recorded).",
+      "noise": "Poisson: the variance of each block is its count. The covariance is diagonal.",
+      "irf_check": "Where the folder has an IRF (classes 1 and 3), report IRF(start bin)/IRF(peak) on the shared bin axis. A value above 1e-3 is FLAGGED in the results. It does not change the decision; the robustness start addresses it."
+    },
+    "synthetic_demonstration": "c(t) = exp(-t) - 0.10 exp(-2t) + 0.5 exp(-3t) on t = 0.25k, k = 0..12 (log-convex, passes the pairwise test, outside the cone). WP2b reports the relative noise sigma/c at which p_cons < 0.01 in half of 1,000 Gaussian replicas. It is a demonstration, not data."
+  },
+  "principal_statistic": {
+    "chi2_min": "chi2_min = min over c' in the cone of (c_hat - c')^T Sigma^-1 (c_hat - c'), with c'_0 = 1 for P31. Solved as an SDP (cvxpy; solver tolerance 1e-10). Cross-check: the same with c' restricted to an NNLS grid of 2,000 rates log-spaced over [1e-3/Delta, 1e3/Delta], plus rate 0 and an x = 0 atom (an inner approximation, so chi2_NNLS >= chi2_min). Decision value: D = min(chi2_SDP, chi2_NNLS). Both values are reported, and a gap above 1 in chi2 units is FLAGGED.",
+    "p_values": {
+      "p_cons (decides)": "1 - F_chi2_m(D), with m the number of fitted points (P31: m = 12, because c_0 is fixed; K6: m = M). Valid at level alpha for Gaussian noise because, under H0, D <= chi2(true), which is chi2_m distributed (Abbott et al. 2026, Sec. VII.4).",
+      "p_boot (reported, not decisive)": "B = 2,000 Gaussian replicas drawn around the projected point with covariance Sigma, refitted. Reported beside p_cons only, because the bootstrap may be inconsistent at the boundary (Andrews 2000).",
+      "control (empirical)": "The distribution of D in the control arms and classes."
+    },
+    "also_reported_not_decisive": "Per curve: the minimum eigenvalues of H and L of the raw data; the log-convexity and pairwise checks; for P31, the published BLP N and NNLS chi2/dof beside the new numbers."
+  },
+  "decision_rule": {
+    "family_alpha": "0.01 per arm (P31) or per class (K6), with Bonferroni inside it. P31: 0.01/20 = 5e-4 per curve. K6: 0.01/25 (class 1), 0.01/5 (class 2), 0.01/11 (NADH), 0.01/57 (tissue).",
+    "curve_refuted": "P31: p_cons < level for BOTH the primary observable and the free-offset version. K6: p_cons < level for BOTH the 0.5 and the 0.2 tail start. Otherwise the curve is ACCEPTED. A curve below the level in only one version is reported as WEAK, not as refuted.",
+    "controls": {
+      "P31": "If 2 or more of 20 qubits are refuted in t1ref, or 2 or more in t1ref_shuf, the echo verdict is reported as UNINTERPRETABLE on this device. This follows the clause of P31's own falsifier 1.",
+      "K6": "If 2 or more of the 25 class-1 files are refuted, the instrument is declared to produce non-CM artefacts at this precision (e.g. TDC non-linearity), and classes 2 and 3 are reported as UNINTERPRETABLE. In class 2, a refuted mixture whose two endpoints are both accepted is read as an excited-state process between the dyes (energy transfer or reabsorption), not as an instrument artefact."
+    },
+    "class3_caveat": "Class 3 was measured with other settings (NADH at 375 nm), so it has no matched dye control. Any result there is labelled UNMATCHED.",
+    "outcome_labels": "Per arm or class: the count refuted/admitted, and WEAK and FLAGGED counts. Arm-level: echo REFUTES H0 on this device if at least 1 qubit is refuted and the controls are valid."
+  },
+  "stopping_rule": "One pass over the 60 P31 curves (3 arms x 20 qubits) and the 98 K6 files (25 + 5 + 11 + 57), plus the synthetic demonstration with 1,000 replicas, and nothing else. No other data, no other statistic, no other tail rule, no other block count, and no re-run after seeing results. Any change before running is a dated amendment to this file, made before the seal; after the seal there are no changes.",
+  "what_would_falsify": [
+    "The P31 echo arm accepted in 20/20 qubits with valid controls: the published refutation (NNLS) would then be an artefact of the rate grid or of chi2/dof as a criterion, and K4 is withdrawn.",
+    "2 or more refuted qubits in either T1 control: the device-level verdict is withdrawn, as P31's falsifier 1 already states.",
+    "2 or more of 25 single-dye files refuted: the test is not usable at TCSPC precision on this instrument, and K6 reports that instead of a worked example.",
+    "A refuted mixture in class 2 with accepted endpoints: H0 is refuted for a sample that is a mixture by construction, unless an excited-state process is present. That reading must then be argued from the literature on these dyes, not assumed.",
+    "The synthetic log-convex curve not separable from the cone at any sigma/c >= 1e-6: the claim that CM is stricter than log-convexity is then of no practical use and is reported as such."
+  ],
+  "what_this_does_not_test": [
+    "It does NOT decide quantum against classical. A refutation rules out a positive mixture of real-rate decays, nothing more: quasi-static detuning noise, coloured classical noise and a discrete classical partner all refute it.",
+    "It does NOT identify a mechanism. Acceptance means a positive rate density exists, not that the decay is a mixture.",
+    "The Ramsey arm is not tested, because detuning puts it outside the null class.",
+    "It is not a Leggett-Garg test: there is no three-time measurement on one system.",
+    "It does not generalise beyond one IBM device and session (P31) and one TCSPC instrument (K6).",
+    "It does not touch T2/T3, ADD-02, the quadrant, the gravitational line or any withdrawn claim."
+  ],
+  "blinding_status": {
+    "blind": false,
+    "label": "Pre-specified. Not blind for P31; blind for K6.",
+    "known_before_writing": [
+      "P31: every published number, including the NNLS chi2/dof (12.43 echo, 0.99 t1ref), 17/20 echo refuted, 10/220 echo rises above 3 sigma, the BLP N values, t1ref beta = 0.8664, the drift-control result, and the raw-file structure.",
+      "K6: the archive's file list (Zenodo preview page); from the paper and the record, the dyes' lifetimes (C6 2.61, C153 4.68, C307 5.32, C314 3.52, fluorescein 4.06 ns) and the photon counts (~1e6 per Table 1 decay, ~2e6 per Figure 7 decay, ~5e5 per Figure 5 decay)."
+    ],
+    "not_known_before_writing": [
+      "Any chi2_min, p_cons or p_boot value on any data.",
+      "Any K6 count value: the archive has not been downloaded or opened."
+    ],
+    "honest_statement": "The writer of this plan will run it. For P31 this is a re-analysis of data whose published verdict is known, and the paper must say so beside the preregistered P31 count. For K6 the plan is written before the data are seen."
+  },
+  "provenance": {
+    "plan": "docs/PLAN_2026-12-21_CLOSURE_PAPER.md, WP2a",
+    "statistic_and_null": "docs/PRIORART_2026-12-21_WP1_CLOSURE_CHECKS.md, sections 2, 5.3 and 6",
+    "p31_definitions": "docs/PLAN_2026-08-25_EXPERIMENTO_P31.md sections 2.1, 2.4 and 10; RAW observable_definition; scripts/p31_diag_nnls_vs_kww.py (published NNLS)",
+    "related_prereg": "probes/prereg_fitfree_gate_test.json (same discipline; that one is on the multistate corpus)",
+    "references": "Kudo 1963 (doi:10.1093/biomet/50.3-4.403); Shapiro 1985 (doi:10.1093/biomet/72.1.133); Silvapulle and Sen (doi:10.1002/9781118165614); Andrews 2000 (doi:10.1111/1468-0262.00114); Abbott et al. arXiv 2611.23982; Lehner arXiv 2611.24374"
+  }
+}

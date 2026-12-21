@@ -1,0 +1,167 @@
+\section{First example: one superconducting processor}
+\label{sec:p31}
+
+\subsection{Data and plan}
+
+The data were taken on 25~August 2026 on 20 non-adjacent qubits of \code{ibm\_marrakesh}, in one job of 39 circuits and
+958,452 shots. There were three arms of 13 equally spaced delays each: Ramsey, Hahn echo, and $T_1$. In the echo arm the shots rise from 1,967 at the
+shortest non-zero delay to 61,404 at the longest; the $T_1$ arm has 24,576 at every delay. Each qubit is analysed on its own, because averaging qubits with different
+rates would create a mixture. Curves are normalised by their zero-delay point, and its noise is propagated through $\Sigma$. A second
+job, 12~minutes later, repeated the $T_1$ arm in shuffled order.
+
+The test of Sec.~\ref{sec:test} was fixed in an analysis plan and sealed with a SHA-512 hash before $\chimin$ was computed on any
+data. The plan sets the level (0.01 per arm, divided by 20 qubits, so $5\times10^{-4}$ per curve, or $D=34.8$ for the 12 fitted points). It
+requires a refutation to hold both with and without a free constant offset, which covers an unknown readout offset; a curve below the level in only one
+version is called weak. The Ramsey arm is excluded because it carries detuning. \emph{This is a
+re-analysis, not a blind test:} the curves had been published in version 2.1.0, and the plan says so.
+
+\subsection{Result}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig1_curves.pdf}
+\caption{Hahn-echo and $T_1$ curves of two qubits, with the nearest mixture of real-rate exponentials (lines). Error bars
+($1\sigma$, shot noise) are mostly smaller than the symbols. Top: the echo curve scatters about the best mixture by many
+standard deviations, while the $T_1$ curve of the same qubit does not. Bottom: a qubit whose echo curve is accepted.}
+\label{fig:curves}
+\end{figure}
+
+\begin{table}[b]
+\caption{The sealed test on 20 qubits \FIT{hw}. $D$ and $p_{\rm cons}$ are medians for the version without offset;
+$\sigma/c$ is the median relative noise.}
+\label{tab:p31}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Arm & refuted & weak & accepted & $D$ & $p_{\rm cons}$ & $\sigma/c$\\
+\colrule
+\rule{0pt}{2.5ex}Echo & \textbf{14} & 2 & 4 & 110.0 & $4.5\times10^{-16}$ & 0.0115\\
+$T_1$ & 1 & 0 & 19 & 7.9 & 0.79 & 0.0080\\
+$T_1$, shuffled & 0 & 1 & 19 & 10.1 & 0.61 & 0.0134\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig2_perqubit.pdf}
+\caption{Distance $D$ from the cone for each qubit and arm (version without offset). The dashed line is the level per curve.}
+\label{fig:perqubit}
+\end{figure}
+
+Fourteen of the 20 echo curves are refuted, against one of 20 in the $T_1$ arm and none in its shuffled repeat
+(Table~\ref{tab:p31}, Figs.~\ref{fig:curves} and~\ref{fig:perqubit}). The plan would have declared the
+comparison void at two refuted control curves. Version 2.1.0 reported 17 of 20, from a non-negative least-squares fit judged
+at 0.01 per qubit without correction for multiple tests. The stricter count replaces it (\D{52}). A separate implementation that
+starts from the raw bit strings and shares no code with the first reproduces $D$ for the 40 echo and $T_1$ curves of the main job (version without
+offset) to within 2.3, on values up to 564.
+
+\subsection{What the control does not cover}
+\label{sec:drift}
+
+$\Sigma$ contains shot noise only. Each delay is a separate circuit, the arms were submitted one after the other, with the delays in
+increasing order, and only the $T_1$ arm was repeated in shuffled order. If the dephasing rate changed from one
+circuit to the next, the thirteen points of a curve would belong to thirteen different exponentials, and the curve could leave the cone
+although every circuit was Markovian. The $T_1$ arm also does not share the unequal shots of the echo arm, contrary to what version
+2.1.0 said; $\Sigma$ accounts for them.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig3_drift.pdf}
+\caption{Median $D$ of simulated curves in which every circuit is Markovian but the decay rate varies at random between circuits
+(1,000 curves per point). Dotted lines: the observed medians. For the echo, a variation of the whole decay rate of 6--7\,\%, or of its
+pure-dephasing part of about 10\,\%, reproduces the observed value. For $T_1$, the data allow no more than about 1\,\%.}
+\label{fig:drift}
+\end{figure}
+
+I estimated how much variation is enough. This calculation was made after the result was known and is not part of
+the sealed plan. Around the nearest mixture of each qubit, the logarithm of the decay was multiplied by $1+\epsilon\xi$, with $\xi$ a standard normal number
+drawn independently for each circuit, and shot noise was added (Fig.~\ref{fig:drift}). For $T_1$, a variation of 2\,\% would refute 65\,\% of the curves, where 1 of 20 is observed. The
+control therefore limits the variation of the \emph{relaxation} rate, while it was measured, to about 1\,\%. It says nothing about the
+\emph{dephasing} rate. For the echo, 16 of 20 curves exceed the level in the same version of the test, with a median $D$ of 110. If the whole echo decay rate
+varies, $\epsilon=5\,\%$ puts 85\,\% of the curves above the level and $7\,\%$ puts 94\,\%. If only its pure-dephasing part varies,
+and the relaxation part $1/2T_1$ stays fixed, $8.5\,\%$ gives 82\,\% with a median $D$ of 70, and $10\,\%$ gives 91\,\% with 101. A variation of the dephasing
+rate of about 10\,\% is thus enough.
+
+This shows that variation between circuits is sufficient to explain the result, not that it occurred. The data cannot decide, because
+the raw file records the order of submission but not how the shots of different circuits were interleaved in time. The
+signs of the echo residuals look random along each curve (111 changes in 220 steps), and the residuals are uncorrelated between qubits (mean
+correlation 0.01). Independent rate changes would produce this, but so could other causes.
+
+The same limit applies to the evidence published in version 2.1.0, since it compares different circuits too:
+10 of 220 echo segments rise by more than $3\sigma$ (largest $11.0\sigma$) against 0 of 220 for $T_1$, and the BLP measure is positive in 12 of 20
+qubits (7 of them at $3\sigma$). Non-Markovian dephasing in transmons has been modelled and observed by others~\cite{GulacsiBurkard2023,Agarwal2024,Li2025} and may well be present here. These data do not establish it.
+
+\paragraph*{Supported conclusion.} The echo curves of 14 of 20 qubits are not one stationary mixture of real-rate exponentials at
+shot-noise precision, and the excess comes from dephasing, not from relaxation, provided the relaxation rate was as
+stable during the echo arm as during the $T_1$ arms. Whether the environment has memory
+within a circuit, or its dephasing rate merely differs between circuits, is open (\D{51}).
+
+\paragraph*{What would decide it.} The echo arm repeated in random order, with several separate circuits per delay. The
+scatter between repeats measures the variation between circuits, which then enters $\Sigma$. Anyone who uses this test on
+hardware should include this from the start.
+
+\subsection{What was already withdrawn from this run}
+
+The original protocol, written before the run, required $\beta=1$ in the $T_1$ arm. It returned $\beta=0.8664\pm0.0285$, so every quantity of that run that depends on a
+fitted $\beta$ was withdrawn in version 2.1.0. The separation between fitted and fit-free quantities was made after seeing the
+data. The run also falsified a prediction of the programme \FAIL: that the BLP measure follows from the fitted $\beta$. The echo and $T_1$ arms
+have nearly the same median exponent, $0.9011$ and $0.9070$, and median BLP measures of $0.00827$ and $0$ (\D{44}). The prediction was
+about the fitted value itself, so its failure does not depend on the fit being good.
+
+\section{Second example: luminescence decays}
+\label{sec:tcspc}
+
+\subsection{Why the tail is enough}
+
+Time-correlated single-photon counting (TCSPC) measures a decay convolved with the instrument response $g\ge0$. If $g$ vanishes beyond
+$t=a$, then for $t\ge a$
+\begin{equation}
+m(t)=\int d\mu(\lambda)\,e^{-\lambda t}\Bigl[\int_0^a g(s)\,e^{\lambda s}ds\Bigr],
+\end{equation}
+which is again a positive mixture. Incomplete decay between pulses and a constant background also preserve positivity. The test can therefore run on
+the tail without deconvolution, with Poisson variances. The condition is that the response has really ended: a 2\,\% exponential tail in $g$
+is enough to push a noise-free curve out of the cone. The question ``is this decay a mixture of
+exponentials?'' is not new in this field. The phasor method answers it at one modulation
+frequency~\cite{RedfordClegg2005,Digman2008}.
+
+\subsection{Data and result}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig4_tcspc.pdf}
+\caption{The larger $p_{\rm cons}$ of the two tail starts for each luminescence file. A file is refuted only if both starts are
+below the level of its class (dashed). Open circles: only one start was admissible, so the file cannot be refuted under the plan. Values
+below $10^{-13}$ are drawn at $10^{-13}$.}
+\label{fig:tcspc}
+\end{figure}
+
+\begin{table}[b]
+\caption{The sealed test on public luminescence data~\cite{Lagarto2017} \FIT{lit}. Inadmissible files have too few counts in the
+tail.}
+\label{tab:tcspc}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Class & files & refuted & weak & accepted & inadm.\\
+\colrule
+\rule{0pt}{2.5ex}Single-dye decays (control) & 25 & 0 & 0 & 25 & 0\\
+Mixture series & 5 & 0 & 0 & 5 & 0\\
+NADH (unmatched) & 11 & 1 & 5 & 5 & 0\\
+Tissue (unmatched) & 57 & 7 & 4 & 32 & 14\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Lagarto \emph{et al.} published TCSPC decays from one instrument under an open licence (Ref.~\cite{Lagarto2017}; data:
+\href{https://doi.org/10.5281/zenodo.492872}{doi:10.5281/zenodo.492872}). The same sealed plan covered them, and here it was
+blind: the file had not been opened. Three classes were defined in advance. Single-dye decays, five dyes with five repeats each, are the matched
+control. The second class is a series of coumarin 6 and coumarin 307: three mixtures, which are positive mixtures by construction, and the
+two pure dyes. NADH solutions and tissue
+autofluorescence were recorded with other settings and have no matched control. Each file was tested from two tail starts, at 50\,\% and at 20\,\% of the
+peak.
+
+All 25 single-dye decays and all five files of the mixture series are accepted (Table~\ref{tab:tcspc}, Fig.~\ref{fig:tcspc}). The test thus runs without a false alarm on 30
+curves from a second kind of instrument. It is a check on the method, not a discovery.
+
+I had predicted that NADH and tissue would also be accepted, and \textbf{that prediction failed} \FAIL: 1 NADH file and 7
+tissue files are refuted. Each NADH file holds three columns of counts, and by the rule of the plan only the last was used. I attach no meaning to these refutations. These classes lack a control, and at the earlier start
+the instrument response was still above $10^{-3}$ of its peak in all 54 admitted files, short of the condition the
+argument above requires. That is not a full explanation either: in the 7 refuted tissue files it had dropped below $10^{-3}$ at the
+later start, where they are refuted too. The plan allows no further analysis, and the cause is open.

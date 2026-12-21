@@ -1,0 +1,147 @@
+\section{What a fitted stretched exponent certifies}
+\label{sec:certifies}
+
+\begin{theorem}[Pollard; Bernstein]
+\label{thm:gate}
+The function $e^{-x^\beta}$ on $[0,\infty)$ is completely monotone if and only if $0<\beta\le1$. Equivalently, there is
+a positive measure $\mu$ with $e^{-(t/\tau)^\beta}=\int_0^\infty e^{-\lambda t}\,d\mu(\lambda)$ if and only if
+$0<\beta\le1$. \THM
+\end{theorem}
+
+None of this is new. The representation for $0<\beta\le1$ is Pollard's~\cite{Pollard1946}, and the equivalence between
+complete monotonicity and a positive measure is the Hausdorff--Bernstein--Widder theorem~\cite{Feller1971}. The same argument
+is standard in reliability, where Proschan explained decreasing failure rates as mixtures of
+exponential lifetimes~\cite{Proschan1963}, and in luminescence, where the rate distribution behind a Kohlrausch decay is
+tabulated~\cite{BerberanSantos2005}. What matters here is the reading rule it implies:
+
+\begin{itemize}
+\item \textbf{$\beta<1$ is not evidence of quantum behaviour.} It certifies that a classical mixture of exponential
+decays can reproduce the curve. That is a statement about the curve, not about the mechanism: many mechanisms give the same
+curve.
+\item \textbf{$\beta>1$ forbids the mixture,} and with it any account of the curve as a spread of decay rates.
+\item \textbf{The rule applies to the interval, not to the point estimate.} The confidence interval has to lie on one side
+of 1.
+\item \textbf{It applies only if Eq.~\eqref{eq:kww} fits.} An exponent read from a curve whose
+goodness of fit was not reported licenses nothing, in either direction (\D{43}).
+\end{itemize}
+
+The last condition is the one this programme broke. When the fit was finally tested with enough precision, on the data of
+Sec.~\ref{sec:p31}, the stretched exponential was rejected in both dephasing arms, with a median $\chi^2/\mathrm{dof}$ of $11.49$
+for the echo and $1598$ for the Ramsey sequence \FIT{hw}. The Ramsey curves oscillate because of detuning, so their rejection was to be expected. A second trap is the local exponent
+$d\ln[-\ln C]/d\ln t$. Its being at most 1 everywhere is necessary for a mixture but not sufficient: $C=e^{-f}$ with
+$f=\sqrt{x}\,[1+0.16\sin(3\ln x)]$ is a counterexample (\D{28}).
+
+\section{A test that needs no fit}
+\label{sec:test}
+
+\subsection{Null hypothesis}
+
+The question can be put to the data directly. The null hypothesis $H_0$ is that the curve is a positive mixture of
+\emph{real-rate} exponentials,
+\begin{equation}
+C(t)=\int_{[0,\infty]} e^{-\lambda t}\,d\mu(\lambda),\qquad \mu\ge0 .
+\label{eq:null}
+\end{equation}
+The words ``real-rate'' matter. If frequency shifts are also mixed, a Gaussian decay $e^{-t^2}$ is an ordinary
+classical mixture, namely inhomogeneous broadening. The null is therefore justified physically only where static detuning has been
+removed, as in a Hahn echo, or never enters, as in relaxation or luminescence.
+
+On an arithmetic grid $t_k=k\Delta$, $k=0,\dots,K$, put $x=e^{-\lambda\Delta}\in[0,1]$. Then $c_k=C(t_k)=\int x^k d\nu(x)$ is a
+truncated Hausdorff moment sequence. For even $K=2n$ this holds if and only if two matrices are positive
+semidefinite~\cite{KreinNudelman1977}:
+\begin{equation}
+\bigl[c_{i+j}\bigr]_{i,j=0}^{n}\succeq0,\qquad
+\bigl[c_{i+j+1}-c_{i+j+2}\bigr]_{i,j=0}^{n-1}\succeq0 .
+\label{eq:cone}
+\end{equation}
+The sequences that satisfy Eq.~\eqref{eq:cone} form a closed convex cone $\mathcal K$. No
+functional form enters, and no $\beta$.
+
+\subsection{Statistic}
+
+For measured values $\hat c$ with covariance $\Sigma$, the statistic is the squared distance to the cone,
+\begin{equation}
+D=\chimin=\min_{c\in\mathcal K}\,(\hat c-c)^{\!\top}\Sigma^{-1}(\hat c-c).
+\label{eq:D}
+\end{equation}
+It is the constrained likelihood-ratio statistic of order-restricted
+inference~\cite{Kudo1963,Shapiro1985,SilvapulleSen}. In lattice field theory, Abbott \emph{et al.} treat the positivity of
+correlators as a moment problem~\cite{AbbottMoment2025,AbbottCausal2026} and use exactly this quantity to test and enforce it on noisy
+data~\cite{AbbottCones2026}. I
+solve it as a semidefinite programme and cross-check it with non-negative least squares on 2,000 rates.
+
+Under $H_0$ the true curve lies in $\mathcal K$, so $D$ cannot exceed the distance from the data to the truth, which is
+$\chi^2$-distributed with $m$ degrees of freedom for $m$ Gaussian points. Hence
+\begin{equation}
+p_{\rm cons}=\Pr\bigl(\chi^2_m\ge D\bigr)
+\label{eq:pcons}
+\end{equation}
+gives a valid, conservative test. All decisions below use $p_{\rm cons}$. Two cautions apply. First, $D>0$ is not a violation:
+near the boundary of the cone, noise alone often gives $D>0$~\cite{Lehner2026}. Second, a parametric bootstrap can be
+inconsistent when the truth lies on the boundary~\cite{Andrews2000}, and a single exponential does lie there. The
+bootstrap is therefore given in the results file but does not decide anything.
+
+\subsection{Matched control}
+
+$p_{\rm cons}$ is only as good as $\Sigma$. A control that is measured on the same instrument, and that should satisfy
+$H_0$, tests the noise model together with the statistic. For the qubit data it is the $T_1$ curve of the same qubits, and for the
+luminescence data it is a set of single-exponential dyes. A control covers only the errors it shares with the
+tested arm. Section~\ref{sec:drift} shows what this one does not cover.
+
+\subsection{Relation to simpler criteria}
+
+For $C(0)=1$ and pure dephasing with real positive coherence at all $t\ge0$, three classes are nested:
+\begin{equation*}
+\text{mixture (\ref{eq:null})}\ \subset\ \ln C\ \text{convex}\ \subset\ |C|\ \text{non-increasing}.
+\end{equation*}
+The last class is CP-divisibility, which for pure dephasing coincides with the absence of information backflow in the sense of Breuer, Laine and
+Piilo (BLP)~\cite{breuer2009,rivas2014}. The middle class implies the pairwise inequality
+\begin{equation}
+C(s+u)\ \ge\ C(s)\,C(u),
+\label{eq:pair}
+\end{equation}
+from which $C(s)+C(u)-C(s+u)\le1$ follows. This is the stationary Leggett--Garg bound as used
+by Huelga, Marshall and Santos~\cite{LeggettGarg1985,Huelga1995,Huelga1996,Huelga1997,Emary2014}. Both inclusions are strict:
+\begin{itemize}
+\item $e^{-t^2}$ is decreasing but not log-convex;
+\item $c(t)=(e^{-t}-0.10\,e^{-2t}+0.5\,e^{-3t})/1.4$, sampled at $t=0.25k$ for $k=0,\dots,12$, is decreasing and log-convex and
+satisfies Eq.~\eqref{eq:pair}, but the first matrix of Eq.~\eqref{eq:cone} has a negative eigenvalue, $-2.6\times10^{-4}$ of the largest
+value of $|c|$ \EXACT.
+\end{itemize}
+That mixtures of Markovian semigroups with different rates are CP-divisible is known~\cite{Siudzinska2022}. Mixing along
+different Pauli axes, or with different detunings, can behave
+differently~\cite{Megier2017,Jagadish2020,Gulati2024,BreuerAmatoVacchini2018}; Ref.~\cite{Chruscinski2022} is a review.
+
+The extra strictness has a price. For the second curve, half of 1,000 simulated noisy copies are refuted at the
+$0.01$ level only when the relative noise is as small as $\sigma/c=3.4\times10^{-4}$. The data in this paper
+are 24 to 156 times noisier by median. What they refute are therefore large departures, and \textbf{a curve that is not refuted has not been
+shown to be a mixture}.
+
+\subsection{What is new, and what is not}
+
+The theorem, the statistic, its calibration and the pairwise bound are all published, as cited above. I searched for a
+use of complete monotonicity as a \emph{test} of measured qubit decay curves, on arXiv and through the papers citing Refs.~\cite{AbbottMoment2025,AbbottCausal2026,AbbottCones2026}, and found none. A recent transmon model uses it as a modelling
+assumption, and notes that the resulting rate measure is not a microscopic rate distribution~\cite{ErdoganSavaci2026}. To my knowledge,
+the application to qubit data, with a matched control, is new. It is a modest contribution.
+
+\section{What a refutation means}
+\label{sec:means}
+
+I ran the noise-free test on standard models \EXACT. It accepts Markovian amplitude damping, Markovian dephasing, and a mixture of
+two dephasing rates. It refutes a Gaussian echo decay $e^{-(t/T)^2}$ from low-frequency
+noise~\cite{paladino2014}, resonant exchange with one mode, $\cos^2(gt)$, and a qubit coupled to a lossy
+mode, both at strong coupling and in the Purcell regime. In the Purcell case the departure is the short quadratic onset, which real
+data would rarely resolve.
+
+A refutation therefore says that the curve is not one stationary mixture of real rates. It does not say why.
+The possible reasons include:
+\begin{enumerate}[label=(\roman*)]
+\item classical noise with a finite correlation time;
+\item a discrete partner, such as a two-level defect, whether treated classically or quantum-mechanically;
+\item static detuning that was not refocused;
+\item a decay rate that differs between the separate runs that make up one curve;
+\item noise larger than $\Sigma$ states, or correlated in a way it omits.
+\end{enumerate}
+None of these is specifically quantum, so \textbf{a refutation is not evidence of quantum behaviour}. The last two are not even
+properties of the decay. In hardware data they have to be excluded by design, and Sec.~\ref{sec:drift} is a case where
+they were not.

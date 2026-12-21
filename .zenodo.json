@@ -1,9 +1,9 @@
 {
-    "title": "The Impedance of Information — One Möbius Coordinate for Decoherence, Entropy and Extractable Work: Measured from a Superconducting Qubit to a Black-Hole Ringdown; Two Predictions Refutable Against Existing Literature; and a Self-Audit of the Framework That Produced Them",
-    "version": "v2.2.0",
+    "title": "What a Fitted Stretched Exponent Certifies: a Fit-Free Test of the Classical-Mixture Reading of Decay Curves, and the Closing Record of the SDF Programme",
+    "version": "v3.0.0",
     "upload_type": "publication",
     "publication_type": "preprint",
-    "description": "<p><strong>The coordinate is an impedance.</strong> This version proves that the framework's reduced coordinate and the Smith chart of transmission-line engineering are the same M&ouml;bius transformation, and that the binary entropy is its primitive. It also corrects three errors of fact in the deposited text, one of which inverted the reading of a 38-event table. 81 pages.</p><p><em>Eloy Ren&eacute; Becerra Daly</em></p><h3>Proved</h3><p>With &Gamma; = 2x&minus;1 and z = (1+&Gamma;)/(1&minus;&Gamma;): z = x/(1&minus;x), ln z = logit x, z(1&minus;x)z(x) = 1, 1&minus;&Gamma;&sup2; = 4x(1&minus;x), and e^{I_Q} = 1+z &mdash; six identities, symbolically. The binary entropy satisfies dH&#8322;/dx = &minus;ln z: the coordinate <em>is</em> the derivative of the entropy, sign-reversed, and its curvature diverges exactly where transmitted power vanishes. The one-bit threshold sits at &Gamma; = 0, which is impedance matching. The chart is Smith's and the line physics Heaviside's; what is contributed is that the two coordinates are one.</p><h3>Measured</h3><p>The asymmetry separating the two channels of a qubit is not a free parameter: it equals tanh(&#8463;&omega;/2k<sub>B</sub>T), verified symbolically, which is 1.000000 at the 15 mK of the cryostat and 0.030 at 4 K. <strong>The arrow of that channel is thermal and switches off on heating</strong> &mdash; a temperature sweep on the same apparatus is the declared falsifier.</p><h3>Corrected</h3><p>Three errors of fact in the deposited text. The body quoted the LIGO exponent as 0.931 &plusmn; 0.003 at 13.8&sigma; while the paper's own erratum had already corrected it to 0.93113 &plusmn; 0.00551 at 12.5&sigma;. The remnant table used the cosmological mean density for a terrestrial rate without saying so. And <strong>the sign convention of &Delta;AIC was stated inverted relative to the tabulated column</strong>, which reversed the reading of all 38 ringdown entries.</p><h3>Registered</h3><p>Entry D24 &mdash; the framework writes &sigma; for the entropy and computes H&#8322;(D) &mdash; carried no number until now and now carries the worst available one: under amplitude damping the two separate by 0.6931 nats, the whole range of a qubit entropy, and at full application the state is pure with S = 0 where the framework reports its maximum. D43 moves to partially answered: the ringdown fits are admissible (&chi;&sup2;/dof median 1.023, none above 2), the hardware ones are not. D45 opens: the reduced coordinate is intensive and cannot represent an object whose entropy is extensive. Forty-six entries, nineteen open.</p><h3>What is not claimed</h3><p>The passive-state construction is Pusz&ndash;Woronowicz and Lenard's, the cycle efficiency Carnot's, and the k<sub>B</sub>T&nbsp;ln&nbsp;2 per erased bit Landauer's. What this framework adds is the criterion for <em>which channel</em> satisfies the equation, never the equation.</p>",
+    "description": "<p><strong>Retraction.</strong> Versions 1.0.0 to 2.2.0 of this record reported stretched-exponential fits to 38 LIGO/Virgo black-hole ringdowns, &beta; = 0.931. Those values are not measurements. They are the output of a numerical simulation in which &beta; &asymp; 0.95 was an input, and no detector strain was analysed. The trapped-ion and Quantinuum values quoted beside them were simulated too. The result, and everything built on it, is withdrawn.</p><p><strong>This is the closing version. It supersedes all earlier versions, which should no longer be cited.</strong></p><p><strong>What remains is a caution and a test.</strong> A decay curve exp(&minus;(t/&tau;)<sup>&beta;</sup>) with &beta; &le; 1 is a positive mixture of exponentials (Pollard, Bernstein), so a fitted &beta; &lt; 1 certifies that a classical mixture can reproduce the curve and is never evidence of coherence. The mixture reading can be tested without fitting &beta;, by the covariance-weighted distance from the data to the cone of completely monotone sequences. The test is known from moment problems and lattice field theory; to the author's knowledge this is its first use on qubit decay data.</p><p><strong>Worked examples, under an analysis plan sealed beforehand.</strong> On 20 qubits of one IBM processor, 14 Hahn-echo curves are refuted as one stationary mixture of real-rate exponentials at shot-noise precision, against 1 of 20 in the T<sub>1</sub> arm. This does not establish memory in the environment: each delay is a separate circuit, and a variation of the dephasing rate of about 10&nbsp;% between circuits would be enough to produce it. On public luminescence decays the test accepts all 25 single-dye decays and all five files of a two-dye mixture series; the prediction that autofluorescence would also pass failed.</p><p>The rest of the paper is the closing record: what is withdrawn, with reasons, and what stays open. The deposit contains the sealed plan, the raw counts, the code, and the script that proves the retraction.</p>",
     "creators": [
         {
             "name": "Becerra Daly, Eloy René",
@@ -14,82 +14,81 @@
     "license": "cc-by-4.0",
     "language": "eng",
     "keywords": [
+        "retraction",
         "stretched exponential",
         "Kohlrausch-Williams-Watts",
         "complete monotonicity",
         "Bernstein theorem",
-        "Laplace transform",
+        "Hausdorff moment problem",
+        "mixture of exponentials",
         "rate distribution",
-        "quantum decoherence",
-        "pre-registration",
         "goodness of fit",
-        "pure dephasing",
-        "Hahn echo",
+        "order-restricted inference",
+        "semidefinite programming",
+        "pre-registration",
+        "matched control",
         "superconducting qubits",
-        "Breuer-Laine-Piilo measure",
-        "information backflow",
+        "Hahn echo",
+        "pure dephasing",
         "non-Markovianity",
         "open quantum systems",
-        "filter function",
-        "no-go theorem",
-        "consistency audit",
-        "reproducibility",
-        "falsifiability",
-        "erratum",
-        "Weibull shape parameter",
+        "fluorescence lifetime",
+        "time-correlated single-photon counting",
         "reliability engineering",
-        "survival analysis",
-        "NMR relaxometry",
-        "diffusion-weighted imaging",
-        "anomalous diffusion",
-        "generalized Langevin equation",
-        "glassy dynamics",
-        "dielectric relaxation",
-        "black-hole remnants",
-        "macroscopic dark matter",
-        "impedance matching",
-        "Smith chart",
-        "Mobius transformation",
-        "ergotropy",
-        "passive states",
-        "Szilard engine",
-        "zero-point energy",
-        "noble gases",
-        "ionisation energy"
+        "reproducibility",
+        "data provenance"
     ],
     "related_identifiers": [
         {
-            "identifier": "10.5281/zenodo.22238971",
+            "identifier": "10.5281/zenodo.22240350",
             "relation": "isNewVersionOf",
             "resource_type": "publication-preprint",
             "scheme": "doi"
         },
         {
             "identifier": "10.5281/zenodo.18186310",
-            "relation": "isPreviousVersionOf",
+            "relation": "obsoletes",
             "resource_type": "publication-preprint",
             "scheme": "doi"
         },
         {
-            "identifier": "10.1007/BF01646092",
+            "identifier": "10.5281/zenodo.18598735",
+            "relation": "obsoletes",
+            "resource_type": "publication-preprint",
+            "scheme": "doi"
+        },
+        {
+            "identifier": "10.5281/zenodo.22068343",
+            "relation": "obsoletes",
+            "resource_type": "publication-preprint",
+            "scheme": "doi"
+        },
+        {
+            "identifier": "10.5281/zenodo.22238971",
+            "relation": "obsoletes",
+            "resource_type": "publication-preprint",
+            "scheme": "doi"
+        },
+        {
+            "identifier": "10.5281/zenodo.22240350",
+            "relation": "obsoletes",
+            "resource_type": "publication-preprint",
+            "scheme": "doi"
+        },
+        {
+            "identifier": "10.5281/zenodo.492872",
+            "relation": "references",
+            "resource_type": "dataset",
+            "scheme": "doi"
+        },
+        {
+            "identifier": "10.1007/s10895-017-2101-7",
             "relation": "cites",
             "resource_type": "publication-article",
             "scheme": "doi"
         },
         {
-            "identifier": "10.1088/1126-6708/2007/09/120",
-            "relation": "cites",
-            "resource_type": "publication-article",
-            "scheme": "doi"
-        },
-        {
-            "identifier": "10.1038/nphys1202",
-            "relation": "cites",
-            "resource_type": "publication-article",
-            "scheme": "doi"
-        },
-        {
-            "identifier": "10.1088/0034-4885/77/9/094001",
+            "identifier": "10.1103/m9kj-y6t3",
             "relation": "cites",
             "resource_type": "publication-article",
             "scheme": "doi"
@@ -101,5 +100,5 @@
             "scheme": "doi"
         }
     ],
-    "notes": "Version 2.2.0 proves that the framework's reduced coordinate and the Smith chart are the same Mobius transformation, that the binary entropy is its primitive, and that the asymmetry separating the two measured channels equals tanh(hbar omega / 2 k_B T) and therefore switches off on heating. It also corrects three errors of fact in the previous deposit, including an inverted sign convention for Delta AIC that reversed the reading of the 38-event ringdown table. "
+    "notes": "Closing version. Retracts the LIGO ringdown result of versions 1.0.0 to 2.2.0, which was simulated data presented as observations."
 }

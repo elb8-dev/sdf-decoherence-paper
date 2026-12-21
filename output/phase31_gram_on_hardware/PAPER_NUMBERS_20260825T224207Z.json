@@ -1,0 +1,451 @@
+{
+  "meta": {
+    "generado": "2026-08-27T13:25:22Z",
+    "backend": "ibm_marrakesh",
+    "job_trabajo": "da71kqu0ukec7382mm5g",
+    "job_control_deriva": "da71qa3sq5js73bjc3ug",
+    "stamp": "20260825T224207Z",
+    "Q": 20,
+    "layout": [
+      1,
+      5,
+      11,
+      23,
+      33,
+      44,
+      49,
+      58,
+      59,
+      63,
+      81,
+      95,
+      107,
+      110,
+      128,
+      131,
+      139,
+      142,
+      145,
+      153
+    ],
+    "shots_nominales": 24576,
+    "circuitos": 39,
+    "disparos_total": 958452,
+    "disparos_por_brazo": {
+      "ramsey": 319482,
+      "echo": 319482,
+      "t1ref": 319488
+    },
+    "ventana": 0.9,
+    "h_arm": {
+      "ramsey": 13.66397296686644,
+      "echo": 14.968291163091422,
+      "t1ref": 26.285778252720714
+    },
+    "T_arm_calibrado": {
+      "ramsey": 182.18630622488587,
+      "echo": 199.57721550788563
+    },
+    "observable": "UNA sola definicion. Por qubit y retardo: C_q(t) = <Z> tras la secuencia = (N0 - N1)/N sobre ese qubit. NO SE PROMEDIA sobre qubits: cada qubit es una replica independiente y se analiza por separado, porque promediar sobre T2 heterogeneas FABRICA una mezcla de tasas. Normalizada por A = C(0) medida en el punto tau=0 del mismo brazo, para eliminar el factor SPAM. NO se usa 1-H/n ni 1-p_ideal (ver SDF-D38).",
+    "sha256": {
+      "RAW_20260825T224207Z.json.gz": "7aaa7edb73f661ddaf82cae58ac00847e4873e4b33fb7ec130a447cde7488e5d",
+      "DRIFT_RAW_20260825T225421Z.json.gz": "25c71637600eccec2f9123f347a8fc8045ee0caf534a32dabe635167698ef172",
+      "CAL_20260825T223633Z.json": "e5caec092c46193ba5f636d796416fd027284c76028f1d169b8ca01111fe7d52",
+      "CAL_20260825T224207Z.json": "0ab102b29ee1914e91a136bbdc85141d42170d615f48ac65b335e137edde1b55"
+    },
+    "calibraciones": [
+      {
+        "fichero": "CAL_20260825T223633Z.json",
+        "backend": "ibm_fez",
+        "quantum_seconds": 10.362791119,
+        "T_arm": {
+          "ramsey": 30.06734853993201,
+          "echo": 194.9027723137289
+        }
+      },
+      {
+        "fichero": "CAL_20260825T224207Z.json",
+        "backend": "ibm_marrakesh",
+        "quantum_seconds": 10.062607648,
+        "T_arm": {
+          "ramsey": 182.18630622488587,
+          "echo": 199.57721550788563
+        }
+      }
+    ],
+    "nota_dt": "el bundle no persiste dt/step/pulse_alignment: se anadieron al notebook despues de la corrida. Derivados de la rejilla: dt = 0.250 ns, STEP = 32, desviacion maxima 2.3e-10 dt sobre los 36 retardos.",
+    "nota_qpu": "los segundos de QPU del trabajo (382 s) y del control (47 s) NO estan persistidos; solo los de las calibraciones. Ver checklist R-5."
+  },
+  "brazos": {
+    "ramsey": {
+      "veredictos_nnls": {
+        "NO-PSD": 3,
+        "NO-PSD-EXACTO": 17
+      },
+      "nnls_chi2_dof_mediano": 56.7492,
+      "kww_chi2_dof_mediano": 1598.0462,
+      "beta_mediana": 0.764,
+      "beta_rango": [
+        0.1746,
+        2.1682
+      ],
+      "beta_sigma_tipico": 0.0174,
+      "beta_combinado": 0.7001,
+      "beta_sigma_combinado": 0.0986,
+      "razon_birge": 21.64,
+      "z_frente_al_polo": -3.04,
+      "qubits_saturados": 1,
+      "sigma_sobre_C_mediano": 0.02537,
+      "A_spam_min": 0.8668,
+      "A_spam_max": 0.9963,
+      "fuente": "celda 20 del notebook; scripts/p31_diag_nnls_vs_kww.py",
+      "con_desintonia": {
+        "beta_combinado": 1.0087,
+        "beta_sigma": 0.2467,
+        "z": 0.04,
+        "desintonia_kHz_mediana": 5.83,
+        "desintonia_kHz_rango": [
+          0.0,
+          30.49
+        ],
+        "sesgo_del_ajuste_plano": -0.3086,
+        "curvas_que_cambian_de_signo": 17,
+        "fuente": "polo_distancia_osc(), celda 20"
+      }
+    },
+    "echo": {
+      "veredictos_nnls": {
+        "COMPATIBLE": 3,
+        "NO-PSD": 17
+      },
+      "nnls_chi2_dof_mediano": 12.4288,
+      "kww_chi2_dof_mediano": 11.4866,
+      "beta_mediana": 0.9011,
+      "beta_rango": [
+        0.5721,
+        1.104
+      ],
+      "beta_sigma_tipico": 0.0143,
+      "beta_combinado": 0.8699,
+      "beta_sigma_combinado": 0.0324,
+      "razon_birge": 10.05,
+      "z_frente_al_polo": -4.01,
+      "qubits_saturados": 0,
+      "sigma_sobre_C_mediano": 0.01131,
+      "A_spam_min": 0.8757,
+      "A_spam_max": 0.9974,
+      "fuente": "celda 20 del notebook; scripts/p31_diag_nnls_vs_kww.py"
+    },
+    "t1ref": {
+      "veredictos_nnls": {
+        "COMPATIBLE": 19,
+        "NO-PSD": 1
+      },
+      "nnls_chi2_dof_mediano": 0.99,
+      "kww_chi2_dof_mediano": 1.2536,
+      "beta_mediana": 0.907,
+      "beta_rango": [
+        0.5714,
+        0.9895
+      ],
+      "beta_sigma_tipico": 0.005,
+      "beta_combinado": 0.8664,
+      "beta_sigma_combinado": 0.0285,
+      "razon_birge": 25.6,
+      "z_frente_al_polo": -4.69,
+      "qubits_saturados": 0,
+      "sigma_sobre_C_mediano": 0.00754,
+      "A_spam_min": 0.8621,
+      "A_spam_max": 0.9919,
+      "fuente": "celda 20 del notebook; scripts/p31_diag_nnls_vs_kww.py"
+    }
+  },
+  "monotonia": {
+    "echo": {
+      "tramos_totales": 220,
+      "subidas_mayor_3sigma": 10,
+      "subidas_mayor_5sigma": 6,
+      "qubits_afectados": 7,
+      "z_maximo": 11.01,
+      "falsos_positivos_esperados_3sigma": 0.3,
+      "fuente": "scripts/p31_diag_eco_monotonia.py"
+    },
+    "t1ref": {
+      "tramos_totales": 220,
+      "subidas_mayor_3sigma": 0,
+      "subidas_mayor_5sigma": 0,
+      "qubits_afectados": 0,
+      "z_maximo": -3.08,
+      "falsos_positivos_esperados_3sigma": 0.3,
+      "fuente": "scripts/p31_diag_eco_monotonia.py"
+    }
+  },
+  "blp": {
+    "echo": {
+      "N_mediana": 0.00827,
+      "N_rango": [
+        0.0,
+        0.1325
+      ],
+      "qubits_con_N_positiva": 12,
+      "qubits_con_N_significativa_3sigma": 7,
+      "z_de_los_significativos": [
+        8.5,
+        8.1,
+        6.4,
+        6.3,
+        4.9,
+        3.9,
+        3.8
+      ],
+      "fuente": "scripts/p31_cadena_causal.py, eslabon 1 (Breuer-Laine-Piilo 2009)"
+    },
+    "t1ref": {
+      "N_mediana": 0.0,
+      "N_rango": [
+        0.0,
+        0.0
+      ],
+      "qubits_con_N_positiva": 0,
+      "qubits_con_N_significativa_3sigma": 0,
+      "z_de_los_significativos": [],
+      "fuente": "scripts/p31_cadena_causal.py, eslabon 1 (Breuer-Laine-Piilo 2009)"
+    }
+  },
+  "gemelo": {
+    "ramsey": {
+      "T_backend_us": 155.17,
+      "beta_recuperado": 1.0,
+      "sigma_beta": 0.0181,
+      "residuo_hw_menos_gemelo": [
+        -0.1756,
+        -0.3774,
+        -0.5613,
+        -0.6721,
+        -0.5489,
+        -0.5883,
+        -0.5387,
+        -0.4913,
+        -0.5309,
+        -0.4658,
+        -0.3855,
+        -0.3238
+      ],
+      "pendiente_del_residuo_por_us": -2.6888e-05,
+      "residuo_ultimo_punto": -0.3238,
+      "residuo_ultimo_en_sigmas": -80.1,
+      "fuente": "celda 23; scripts/p31_cadena_causal.py, eslabon 2"
+    },
+    "echo": {
+      "T_backend_us": 155.17,
+      "beta_recuperado": 1.0,
+      "sigma_beta": 0.0142,
+      "residuo_hw_menos_gemelo": [
+        -0.0239,
+        -0.002,
+        -0.0007,
+        0.0011,
+        0.0089,
+        0.0007,
+        0.0255,
+        0.0378,
+        0.0524,
+        0.0502,
+        0.0535,
+        0.0409
+      ],
+      "pendiente_del_residuo_por_us": 0.00045246,
+      "residuo_ultimo_punto": 0.0409,
+      "residuo_ultimo_en_sigmas": 10.6,
+      "fuente": "celda 23; scripts/p31_cadena_causal.py, eslabon 2"
+    },
+    "t1ref": {
+      "T_backend_us": 210.29,
+      "beta_recuperado": 1.0,
+      "sigma_beta": 0.0055,
+      "residuo_hw_menos_gemelo": [
+        -0.0357,
+        -0.0437,
+        -0.0406,
+        -0.0436,
+        -0.0387,
+        -0.0336,
+        -0.0323,
+        -0.0309,
+        -0.019,
+        -0.0118,
+        -0.0029,
+        0.0039
+      ],
+      "pendiente_del_residuo_por_us": 0.00015324,
+      "residuo_ultimo_punto": 0.0039,
+      "residuo_ultimo_en_sigmas": 1.4,
+      "fuente": "celda 23; scripts/p31_cadena_causal.py, eslabon 2"
+    }
+  },
+  "transicion": {
+    "f_rev_mediana": 0.6737,
+    "f_rev_rango": [
+      0.142,
+      0.858
+    ],
+    "f_rev_n_qubits": 18,
+    "qubits_sin_T2_estrella": [
+      10,
+      14
+    ],
+    "T_phi_us_rango": [
+      25.1,
+      881.3
+    ],
+    "T1_ajuste_celda27_mediana_us": 194.7,
+    "fuente": "celda 27 del notebook (ajusta p1 sin normalizar)",
+    "T1_medida_mediana_us": 190.7,
+    "T1_calibracion_mediana_us": 210.3,
+    "cociente_T1_medida_calibracion": 0.907,
+    "nota_dos_ajustes": "T1_medida_mediana_us sale del ajuste de p31_liquidacion_prereg.py (curva normalizada) y es la que decide el falsador 3. T1_ajuste_celda27_mediana_us sale del ajuste de la celda 27 (p1 sin normalizar) y es la que alimenta T_phi y f_rev. No son intercambiables.",
+    "correlacion_frev_NBLP": -0.107,
+    "correlacion_n_qubits": 18
+  },
+  "falsadores": {
+    "F1_ramsey_degenerado": {
+      "dispara": false,
+      "medido": {
+        "NO-PSD": 3,
+        "NO-PSD-EXACTO": 17
+      }
+    },
+    "F2_eco_mas_estructura_que_ramsey": {
+      "dispara": false,
+      "medido": "ramsey 20/20 refutadas >= echo 17/20"
+    },
+    "F3_T1_difiere_mas_de_2x": {
+      "dispara": false,
+      "cociente": 0.907
+    },
+    "F4_A_mayor_que_1": {
+      "dispara": false,
+      "A_max": 0.9974
+    },
+    "F5_T2_mayor_2T1": {
+      "dispara": false,
+      "qubits": 0,
+      "de": 20
+    },
+    "F6_t1ref_debe_dar_beta_1": {
+      "dispara": true,
+      "beta": 0.8664,
+      "sigma": 0.0285,
+      "z": -4.69,
+      "origen": "plan 2.1 falsador 1 (NO 'anadido despues': esta en el plan)",
+      "premisa_falsada": "T1 no es una tasa unica en hardware real; ver bloque 'meseta' y 'deriva'"
+    },
+    "F7_gemelo_debe_dar_beta_1": {
+      "dispara": false,
+      "beta": {
+        "ramsey": 1.0,
+        "echo": 1.0,
+        "t1ref": 1.0
+      }
+    }
+  },
+  "backflow_bound": {
+    "echo": {
+      "qubits_que_violan_3sigma": 2,
+      "de_ellos_con_beta_menor_1": 1,
+      "backflow_mediana": 0.00728,
+      "backflow_maximo": 0.06452,
+      "fuente": "scripts/p31_test_backflow_bound.py (03_information_geometry.tex:609)"
+    },
+    "t1ref": {
+      "qubits_que_violan_3sigma": 0,
+      "de_ellos_con_beta_menor_1": 0,
+      "backflow_mediana": 0.0,
+      "backflow_maximo": 0.0,
+      "fuente": "scripts/p31_test_backflow_bound.py (03_information_geometry.tex:609)"
+    }
+  },
+  "controles": {
+    "meseta_t1ref": {
+      "kww_sin_meseta": {
+        "beta": 0.907,
+        "chi2_dof": 1.25
+      },
+      "kww_con_meseta": {
+        "beta": 0.9049,
+        "c_inf": -0.0063,
+        "chi2_dof": 0.96
+      },
+      "exponencial_beta1_con_meseta": {
+        "chi2_dof": 5.82
+      },
+      "lectura": "la meseta sale nula y forzar beta=1 empeora el ajuste; el estiramiento no se explica por poblacion termica ni por lectura asimetrica",
+      "fuente": "scripts/p31_diag_t1_estiramiento.py"
+    }
+  },
+  "deriva": {
+    "job": "da71qa3sq5js73bjc3ug",
+    "shots": 8192,
+    "orden_envio": [
+      11,
+      10,
+      12,
+      3,
+      2,
+      5,
+      1,
+      6,
+      8,
+      0,
+      7,
+      4,
+      9
+    ],
+    "beta_orden_aleatorio": 0.8935,
+    "sigma": 0.0161,
+    "razon_birge": 8.19,
+    "beta_orden_creciente": 0.8664,
+    "diferencia": 0.0271,
+    "sigma_diferencia": 0.0327,
+    "sigmas": 0.8,
+    "lectura": "el estiramiento sobrevive al barajado: la deriva no lo explica",
+    "fuente": "scripts/p31_control_deriva.py (analisis final, reproducido offline)"
+  },
+  "compresion": {
+    "ramsey": {
+      "kww_chi2_dof_mediano": 1598.0462,
+      "veredicto": "INCOMPATIBLE",
+      "fuente": "celda 25 del notebook (10.4)"
+    },
+    "echo": {
+      "kww_chi2_dof_mediano": 11.4866,
+      "veredicto": "INCOMPATIBLE",
+      "fuente": "celda 25 del notebook (10.4)"
+    }
+  },
+  "pred_30_4": {
+    "echo": {
+      "beta_mediana": 0.9011,
+      "N_mediana": 0.00827,
+      "qubits_con_N_positiva": 12,
+      "qubits_beta_menor_08": 6,
+      "de_ellos_con_N_positiva": 4,
+      "qubits_beta_mayor_08": 14,
+      "de_ellos_con_N_positiva_": 8,
+      "correlacion_beta_N": -0.299
+    },
+    "t1ref": {
+      "beta_mediana": 0.907,
+      "N_mediana": 0.0,
+      "qubits_con_N_positiva": 0,
+      "qubits_beta_menor_08": 2,
+      "de_ellos_con_N_positiva": 0,
+      "qubits_beta_mayor_08": 18,
+      "de_ellos_con_N_positiva_": 0,
+      "correlacion_beta_N": null
+    },
+    "diferencia_de_beta_entre_brazos": 0.0059,
+    "veredicto": "FALSADA en las dos direcciones: hay qubits con beta<0.8 y N=0, y qubits con beta>=0.8 y N>0. Y el caso decisivo son los dos brazos: beta mediano identico a 0.006 y N mediana 0.00827 frente a 0.00000. El beta ajustado NO determina la medida BLP.",
+    "fuente": "25_discussion.tex PRED-30.4; 12_information_conservation.tex:533-543"
+  }
+}

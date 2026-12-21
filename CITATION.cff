@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite this version, not versions 1.0.0 to 2.2.0, which it supersedes."
+title: "What a Fitted Stretched Exponent Certifies: a Fit-Free Test of the Classical-Mixture Reading of Decay Curves, and the Closing Record of the SDF Programme"
+type: dataset
+version: v3.0.0
+authors:
+  - family-names: "Becerra Daly"
+    given-names: "Eloy René"
+    orcid: "https://orcid.org/0009-0008-6684-6726"
+doi: 10.5281/zenodo.18186309
+license: CC-BY-4.0
+repository-code: "https://github.com/elb8-dev/sdf-decoherence-paper"

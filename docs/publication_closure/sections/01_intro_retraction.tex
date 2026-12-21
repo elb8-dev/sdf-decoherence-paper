@@ -1,0 +1,63 @@
+\section{Introduction}
+\label{sec:intro}
+
+Between January and September 2026 this record grew to five versions~\cite{sdf220}. They proposed the
+stretched exponential of Kohlrausch, Williams and Watts~\cite{kohlrausch1854,WilliamsWatts1970},
+\begin{equation}
+C(t)=e^{-(t/\tau)^{\beta}},
+\label{eq:kww}
+\end{equation}
+as a universal law of decoherence, and read physical meaning into the fitted exponent $\beta$. This version closes the
+programme. It makes no new claim and reports no new experiment. It does four things:
+\begin{itemize}
+\item it retracts the LIGO result (Sec.~\ref{sec:retraction});
+\item it states the little that survives: what a fitted exponent certifies, and a test that needs no fit
+      (Secs.~\ref{sec:certifies}--\ref{sec:means});
+\item it shows the test on two data sets, with its limits (Secs.~\ref{sec:p31} and~\ref{sec:tcspc});
+\item it lists what is withdrawn and what stays open (Secs.~\ref{sec:rest}--\ref{sec:open}).
+\end{itemize}
+
+\paragraph*{How to read it.} Results carry a label: \THM{} for a proved statement, \EXACT{} for a computed identity or
+model result, \FIT{hw} and \FIT{lit} for an analysis of hardware or of published data, and \FAIL{} for a claim or
+prediction the evidence contradicts. References of the form \D{43} point to the register of errors and inconsistencies
+in Appendix~\ref{app:register}. Earlier versions should not be cited, except to refer to what is corrected here.
+
+\section{Retraction of the LIGO result}
+\label{sec:retraction}
+
+\paragraph*{What was claimed.} All five versions state that the ringdowns of 38 binary black-hole mergers follow
+Eq.~\eqref{eq:kww} with $\beta=0.931$, at a significance quoted at different times as $13.8\sigma$, $20.9\sigma$ and
+$12.5\sigma$ from $\beta=1$. The data file \code{ligo\_ringdown\_38events.csv} accompanies every version, described as
+fits to LIGO/Virgo events, and version~1 thanks the Gravitational Wave Open Science Center for the data.
+
+\paragraph*{What the file contains.} The event names and the catalogue columns (masses, spins, distances) come from
+the public catalogues~\cite{gwtc1,gwtc3}. The fitted quantities do not come from any observation. They were written by a
+script that generated synthetic ringdowns with $\beta$ drawn from a normal distribution of mean $0.95$ and width
+$0.03$, clipped to $[0.85,1.05]$, with a fixed random seed, and then fitted them. The script says so in its header, and the
+working notes of 6~January 2026 record ``synthetic data''. Two days later the same numbers were
+published as measurements. The only trace of the label that I found in the five versions is inside one figure of version 1.0.0 (Fig.~4,
+``GW150914 (simulated)''), whose caption presents it as an analysis of the event. Nowhere do they say that the 38 fits are simulated.
+
+\paragraph*{How it was established.} Re-running that script reproduces 266 of the 266 deposited values of
+$\beta$, its error, $\tau$, $R^2$, $\chi^2/\mathrm{dof}$, $\Delta$AIC and signal-to-noise ratio, digit for digit
+\EXACT{} (Appendix~\ref{app:repro}). An earlier run on 10 events was synthetic too.
+
+\paragraph*{Two more simulated values.} The trapped-ion ($\beta=0.940$) and Quantinuum ($\beta=0.970$) values quoted beside the LIGO result
+were not measurements either. They came from noise-model simulations, as their own data file says. Some tables carried the word
+``simulated'', but the earlier versions still counted both among the five platforms that validated the law, and version 1.0.0 included
+them in a combined significance of $15.0\sigma$. Of the five platforms, only IBM was hardware.
+
+\paragraph*{What falls with it.} Every value of $\beta$ for gravitational waves and every significance derived from it;
+the validation ``across five platforms'' and its combined significance; the noise exponent $\alpha=0.138$ inferred from it, and
+a script that ``measured'' that same $\alpha$ on noise it had generated with that value; the statement that $\beta$ varies between events (\D{26});
+and the use of these fits as an example of reported goodness of fit (\D{43}). The two successive ``corrections'' of the
+significance (\D{12}) corrected the arithmetic of a number that had no observational content.
+
+\paragraph*{Why the audits missed it.} The register in Appendix~\ref{app:register} was built by checking the
+text against the data files. That finds a number that disagrees with its file. It cannot find a file that is not what its
+description says. The check that finds this is to trace each data file to the program or instrument that wrote it, and it was not made until
+December 2026. It has now been made for every data set used in this paper (Appendix~\ref{app:repro}). It also showed
+that three tables and one value in the raw-data appendix of the earlier versions do not match the recorded data or have
+no source (\D{50}); they are withdrawn in Sec.~\ref{sec:withdrawn}.
+
+I regret the error. It is mine, and it was avoidable.

@@ -1,0 +1,59 @@
+\section{Reproducibility and provenance}
+\label{app:repro}
+
+All files named here are part of the deposit, except the luminescence data, which are public elsewhere (Table~\ref{tab:provenance}).
+
+\begin{table*}[t]
+\caption{Data sets and their origin.}
+\label{tab:provenance}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}}
+Data set & What it is & How it was established\\
+\colrule
+\rule{0pt}{2.5ex}Echo, $T_1$ and Ramsey counts (Sec.~\ref{sec:p31}) & Hardware & Raw bit strings with device calibration; the job identifier \code{da71kqu0ukec7382mm5g} decodes to 25~August 2026, 22:42:51 UTC, which matches the file\\[2pt]
+Luminescence decays (Sec.~\ref{sec:tcspc}) & Public data of others & Zenodo 10.5281/zenodo.492872, file \code{Data.zip}, 1,238,265 bytes, SHA-256 beginning \code{aed1237dd6bafde3}\\[2pt]
+42-row IBM table and later IBM runs (Sec.~\ref{sec:rest}) & Hardware & Job identifiers decode to the stated dates. Not checked against the provider's records\\[2pt]
+\code{ligo\_ringdown\_38events.csv} & \textbf{Simulation} & Re-running the simulation reproduces 266 of 266 values. Kept in the folder \code{retracted/}, as evidence only\\[2pt]
+Raw-data appendix of earlier versions & \textbf{Partly wrong or without source} & Compared with the recorded results; see Table~\ref{tab:withdrawn} and \D{50}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\paragraph*{Analysis plan.} \code{prereg\_closure\_chi2min.json}, identifier PREREG-CLOSURE-CHI2MIN-001, SHA-512 beginning \code{32681ea3b3180ba3} (LF line endings).
+The runner checks the seal before it reads data. All predictions and all
+conditions of failure are in it: five of six predictions held, and no condition of failure was met. Choices the text
+of the plan left open are listed in the results file.
+
+\paragraph*{Code.} In \code{scripts/closure/}:
+\begin{itemize}
+\item \code{cone.py}: the projection; \code{test\_cone.py}: 20 synthetic tests;
+\item \code{run\_closure\_chi2min.py}: the sealed run;
+\item \code{closure\_numbers.py -{}-check}: re-derives all inputs from the raw files and repeats the 283 fits;
+\item \code{model\_checks.py}: the noise-free statements of Secs.~\ref{sec:certifies}, \ref{sec:test}, \ref{sec:means} and~\ref{sec:tcspc};
+\item \code{closure\_figures.py}: does not write a figure if its numbers differ from the results.
+\end{itemize}
+In \code{scripts/audit\_2026-12-21/}:
+\begin{itemize}
+\item \code{ligo\_simulation.py}: the simulation of Sec.~\ref{sec:retraction}, compared with the published file;
+\item \code{p31\_independent\_check.py}: the second implementation and Fig.~\ref{fig:drift}.
+\end{itemize}
+The versions used were Python 3.13.14, NumPy 2.2.6,
+SciPy 1.16.3 and CVXPY 1.10.0 with the Clarabel solver.
+
+\paragraph*{Results.} \code{RESULTS\_20261221T202652Z.json.gz}; SHA-256 of the uncompressed file beginning \code{564e39a43589e100}. All
+numbers in Secs.~\ref{sec:test}, \ref{sec:p31} and~\ref{sec:tcspc} come from it, from \code{PAPER\_NUMBERS\_drift\_limit.json}, from \code{model\_checks.py}, or from the
+results file of version 2.1.0.
+
+\paragraph*{Provenance.} Table~\ref{tab:provenance} records what each data set is and how that was established.
+
+
+\section{Notation of earlier versions}
+\label{app:notation}
+
+Readers of earlier versions will meet the coordinate $x=D/L$, the loss of coherence $D$ divided by its ceiling $L$. With $C=L-D$, the
+relation $D+C=L$ is a definition and not a law. With $\Gamma=2x-1$ and $z=(1+\Gamma)/(1-\Gamma)$ one has
+\begin{equation*}
+z=\frac{x}{1-x},\qquad \ln z=\operatorname{logit}x,\qquad \frac{dH_2}{dx}=-\ln z,
+\end{equation*}
+where $H_2$ is the binary entropy. These identities are correct \EXACT{} and elementary: $z$ is the odds ratio, and the map from
+$\Gamma$ to $z$ is the one drawn in the Smith chart of transmission-line theory. They carry no physical content of their own.

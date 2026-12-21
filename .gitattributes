@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# The run records the SHA-256 of these files, so their bytes must not change.
+scripts/closure/*.py -text
+sdf-lab/probes/* -text

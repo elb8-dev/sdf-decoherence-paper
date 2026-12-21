@@ -1,0 +1,74 @@
+% The closing version of the SDF programme (v3.0.0). Replaces docs/publication_unified, which stays as history.
+% Plan: docs/PLAN_2026-12-21_CLOSURE_PAPER.md. Audit: docs/AUDIT_2026-12-21_DATA_PROVENANCE.md.
+% Numbers: output/closure_chi2min/PAPER_NUMBERS_*.json. Figures: scripts/closure/closure_figures.py.
+% No new claims and no new experiments: anything new goes to the "open" section.
+\documentclass[aps,prd,reprint,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,xcolor,microtype,enumitem,array}
+\usepackage[sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor={black!35!blue},citecolor={black!45!green},urlcolor={black!35!blue}]{hyperref}
+\tolerance=1200 \emergencystretch=2em \hyphenpenalty=100 \hbadness=2000
+\widowpenalty=10000 \clubpenalty=10000 \raggedbottom
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.3em}
+\graphicspath{{figures/}}
+
+\definecolor{thmcolor}{RGB}{0,110,0}\definecolor{fitcolor}{RGB}{0,0,180}\definecolor{badcolor}{RGB}{180,0,0}
+\newcommand{\THM}{\textcolor{thmcolor}{\textbf{[THM]}}}
+\newcommand{\EXACT}{\textcolor{thmcolor}{\textbf{[EXACT]}}}
+\newcommand{\FIT}[1]{\textcolor{fitcolor}{\textbf{[FIT(#1)]}}}
+\newcommand{\FAIL}{\textcolor{badcolor}{\textbf{[FAIL]}}}
+\newcommand{\D}[1]{\mbox{D#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\chimin}{\chi^2_{\min}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+\title{What a Fitted Stretched Exponent Certifies:\\
+a Fit-Free Test of the Classical-Mixture Reading of Decay Curves,\\
+and the Closing Record of the SDF Programme}
+\author{Eloy Ren\'e Becerra Daly}
+\email{daly@icam.es}
+\affiliation{Independent Researcher, Spain}
+\date{Version 3.0.0, December 2026. Supersedes versions 1.0.0 to 2.2.0.}
+
+\begin{abstract}
+\textbf{Retraction.} Versions 1.0.0 to 2.2.0 of this record reported stretched-exponential fits to 38 LIGO/Virgo
+black-hole ringdowns, $\beta=0.931$. Those values are not measurements. They are the output of a numerical
+simulation in which $\beta\approx0.95$ was an input, and no detector strain was analysed. The trapped-ion and Quantinuum values
+quoted beside them were simulated too. The result, and everything built on it, is withdrawn.
+\textbf{What remains} is a caution and a test. A decay curve $e^{-(t/\tau)^\beta}$ with $\beta\le1$ is a positive
+mixture of exponentials (Pollard, Bernstein), so a fitted $\beta<1$ certifies that a classical mixture can reproduce
+the curve and is never evidence of coherence. The mixture reading can be tested without fitting $\beta$, by the
+covariance-weighted distance $\chimin$ from the data to the cone of completely monotone sequences. The test is known from moment
+problems and lattice field theory; to my knowledge this is its first use on qubit decay data.
+\textbf{Worked examples}, under an analysis plan sealed beforehand. On 20 qubits of one IBM processor, 14 Hahn-echo
+curves are refuted as one stationary mixture of real-rate exponentials at shot-noise precision, against 1 of 20 in the
+$T_1$ arm. This does not establish memory in the environment: each delay is a separate circuit, and a variation of
+the dephasing rate of about 10\,\% between circuits would be enough to produce it. On public luminescence decays the test accepts all
+25 single-dye decays (five dyes, five repeats each) and all five files of a two-dye mixture series; the prediction that autofluorescence would also pass failed.
+\textbf{The rest of the paper is the closing record:} what is withdrawn, with reasons, and what stays open.
+\end{abstract}
+\maketitle
+
+\input{sections/01_intro_retraction}
+\input{sections/02_test}
+\input{sections/03_examples}
+\input{sections/04_record}
+
+\begin{acknowledgments}
+I acknowledge the use of IBM Quantum services for this work. The views expressed are those of the author and do not
+reflect the official policy or position of IBM. I thank Lagarto, Hares, Dunsby and French for publishing their data
+under an open licence. The audit, the analysis code and the drafting of this version were carried out with the help of
+an AI assistant (Claude, Anthropic), under my direction; the responsibility for the content is mine.
+\end{acknowledgments}
+
+\appendix
+\input{sections/A_register}
+\input{sections/B_reproducibility}
+
+\bibliography{references}
+\end{document}

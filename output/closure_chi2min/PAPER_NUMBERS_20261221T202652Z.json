@@ -1,0 +1,276 @@
+{
+ "source": "20261221T202652Z",
+ "prereg": "PREREG-CLOSURE-CHI2MIN-001",
+ "seal_sha512": "32681ea3b3180ba3f2c8e057329aa8fb35a6c2e3e7e9224107fefe44ec83bb77c0b9fadaa3a6629fee085219a58e6f5442e02800d3bb3e6ee4fc36a089d633a5",
+ "B": 2000,
+ "alpha": 0.01,
+ "versions": {
+  "python": "3.13.14",
+  "numpy": "2.2.6",
+  "cvxpy": "1.10.0",
+  "scipy": "1.16.3"
+ },
+ "p31": {
+  "echo": {
+   "counts": {
+    "REFUTED": 14,
+    "WEAK": 2,
+    "ACCEPTED": 4,
+    "EXCLUDED": 0
+   },
+   "flagged": 0,
+   "level_per_curve": 0.0005,
+   "D_primary_median": 110.02710157590994,
+   "D_offset_median": 93.19075969054624,
+   "p_cons_primary_median": 4.515564026610138e-16,
+   "refuted_qubits": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    18,
+    19
+   ],
+   "weak_qubits": [
+    3,
+    8
+   ],
+   "p_boot_below_level": 17,
+   "raw_logconvex_ok": 0,
+   "raw_pairwise_ok": 1,
+   "max_abs_gap": 0.668384836311418
+  },
+  "t1ref": {
+   "counts": {
+    "REFUTED": 1,
+    "WEAK": 0,
+    "ACCEPTED": 19,
+    "EXCLUDED": 0
+   },
+   "flagged": 0,
+   "level_per_curve": 0.0005,
+   "D_primary_median": 7.917943765900604,
+   "D_offset_median": 7.467244664448552,
+   "p_cons_primary_median": 0.7881408837851964,
+   "refuted_qubits": [
+    6
+   ],
+   "weak_qubits": [],
+   "p_boot_below_level": 1,
+   "raw_logconvex_ok": 0,
+   "raw_pairwise_ok": 12,
+   "max_abs_gap": 0.028041768208044715
+  },
+  "t1ref_shuf": {
+   "counts": {
+    "REFUTED": 0,
+    "WEAK": 1,
+    "ACCEPTED": 19,
+    "EXCLUDED": 0
+   },
+   "flagged": 0,
+   "level_per_curve": 0.0005,
+   "D_primary_median": 10.116389162023331,
+   "D_offset_median": 9.267920756478375,
+   "p_cons_primary_median": 0.6057533770419784,
+   "refuted_qubits": [],
+   "weak_qubits": [
+    5
+   ],
+   "p_boot_below_level": 1,
+   "raw_logconvex_ok": 0,
+   "raw_pairwise_ok": 8,
+   "max_abs_gap": 0.004231995957359125
+  },
+  "echo_arm_verdict": "REFUTES H0 on this device",
+  "published_beside": {
+   "nnls": {
+    "echo": {
+     "median": 12.4288,
+     "verdicts": {
+      "COMPATIBLE": 3,
+      "NO-PSD": 17
+     }
+    },
+    "t1ref": {
+     "median": 0.99,
+     "verdicts": {
+      "COMPATIBLE": 19,
+      "NO-PSD": 1
+     }
+    }
+   },
+   "blp": {
+    "echo": {
+     "N_median": 0.00827,
+     "N_range": [
+      0.0,
+      0.1325
+     ],
+     "qubits_N_positive": 12,
+     "qubits_N_3sigma": 7
+    },
+    "t1ref": {
+     "N_median": 0.0,
+     "N_range": [
+      0.0,
+      0.0
+     ],
+     "qubits_N_positive": 0,
+     "qubits_N_3sigma": 0
+    }
+   }
+  }
+ },
+ "k6": {
+  "class1_single_dyes": {
+   "counts": {
+    "REFUTED": 0,
+    "WEAK": 0,
+    "ACCEPTED": 25,
+    "INADMISSIBLE": 0
+   },
+   "flagged": 0,
+   "level_per_file": 0.0004,
+   "status": null,
+   "label": null,
+   "D_start05_median": 21.2393352633156,
+   "refuted": [],
+   "weak": [],
+   "M_start05": [
+    21,
+    25
+   ],
+   "max_abs_gap": 0.010837726970027717
+  },
+  "class2_dye_mixtures": {
+   "counts": {
+    "REFUTED": 0,
+    "WEAK": 0,
+    "ACCEPTED": 5,
+    "INADMISSIBLE": 0
+   },
+   "flagged": 0,
+   "level_per_file": 0.002,
+   "status": "interpretable",
+   "label": null,
+   "D_start05_median": 10.292487770557987,
+   "refuted": [],
+   "weak": [],
+   "M_start05": [
+    25
+   ],
+   "max_abs_gap": 0.013840863704221107
+  },
+  "class3_NADH": {
+   "counts": {
+    "REFUTED": 1,
+    "WEAK": 5,
+    "ACCEPTED": 5,
+    "INADMISSIBLE": 0
+   },
+   "flagged": 11,
+   "level_per_file": 0.0009090909090909091,
+   "status": "interpretable",
+   "label": "UNMATCHED",
+   "D_start05_median": 31.078591499435124,
+   "refuted": [
+    "Figure 5/TCSPC/Sample_V_NADH 31.txt"
+   ],
+   "weak": [
+    "Figure 5/TCSPC/Sample_V_NADH 29.txt",
+    "Figure 5/TCSPC/Sample_V_NADH 33.txt",
+    "Figure 5/TCSPC/Sample_V_NADH 35.txt",
+    "Figure 5/TCSPC/Sample_V_NADH 39.txt",
+    "Figure 5/TCSPC/Sample_V_NADH 43.txt"
+   ],
+   "M_start05": [
+    25
+   ],
+   "max_abs_gap": 0.004841423198246986
+  },
+  "class3_tissue": {
+   "counts": {
+    "REFUTED": 7,
+    "WEAK": 4,
+    "ACCEPTED": 32,
+    "INADMISSIBLE": 14
+   },
+   "flagged": 43,
+   "level_per_file": 0.00017543859649122808,
+   "status": "interpretable",
+   "label": "UNMATCHED",
+   "D_start05_median": 25.402206346977728,
+   "refuted": [
+    "Figure 8/TCSPC/Sample_MA_pos_15_2.txt",
+    "Figure 8/TCSPC/Sample_MA_pos_15_3.txt",
+    "Figure 8/TCSPC/Sample_MA_pos_16_1.txt",
+    "Figure 8/TCSPC/Sample_MA_pos_16_2.txt",
+    "Figure 8/TCSPC/Sample_MA_pos_16_3.txt",
+    "Figure 8/TCSPC/Sample_MA_pos_19_1.txt",
+    "Figure 8/TCSPC/Sample_MA_pos_19_2.txt"
+   ],
+   "weak": [
+    "Figure 8/TCSPC/Sample_MA_pos_1_1.txt",
+    "Figure 8/TCSPC/Sample_MA_pos_14_2.txt",
+    "Figure 8/TCSPC/Sample_MA_pos_15_1.txt",
+    "Figure 8/TCSPC/Sample_MA_pos_18_1.txt"
+   ],
+   "M_start05": [
+    13,
+    17,
+    21,
+    25
+   ],
+   "max_abs_gap": 0.0006587038257350741
+  },
+  "class2_mixture_refuted_with_accepted_endpoints": []
+ },
+ "synthetic": {
+  "fraction_refuted_at": {
+   "1e-07": 1.0,
+   "1e-06": 1.0,
+   "1e-05": 1.0,
+   "0.0001": 1.0,
+   "0.001": 0.01
+  },
+  "r50": 0.0003395821269825163,
+  "r50_bracket": [
+   0.0003394389839285016,
+   0.00033972533040064616
+  ]
+ },
+ "predictions": {
+  "P31_echo (refuted in >= 11 of 20)": true,
+  "P31_t1ref (accepted in >= 19 of 20)": true,
+  "P31_t1ref_shuf (accepted in >= 19 of 20)": true,
+  "K6_class1 (accepted in >= 24 of 25)": true,
+  "K6_class2 (accepted in 5 of 5)": true,
+  "K6_class3 (no file refuted)": false
+ },
+ "falsifiers_fired": {
+  "1 echo accepted in 20/20 with valid controls": false,
+  "2 >= 2 refuted in a T1 control": false,
+  "3 >= 2 of 25 single dyes refuted": false,
+  "4 class-2 mixture refuted with accepted endpoints": false,
+  "5 synthetic curve not separable at sigma/c >= 1e-6": false
+ },
+ "sdp_statuses": {
+  "optimal": 154,
+  "optimal_inaccurate": 129
+ },
+ "results_file": "RESULTS_20261221T202652Z.json",
+ "results_sha256": "564e39a43589e100305f88ec9b445c09e3182661591bff8da954bad3825d3814",
+ "check": {
+  "refits": 283,
+  "mismatches": []
+ }
+}

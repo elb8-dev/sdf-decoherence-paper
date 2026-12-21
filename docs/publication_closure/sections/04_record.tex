@@ -1,0 +1,117 @@
+\section{What the rest of the data say}
+\label{sec:rest}
+
+The hardware data of the earlier versions are real measurements: the job identifiers decode to the stated dates, and where raw counts were kept
+they agree with the tables, except as listed in Sec.~\ref{sec:withdrawn}. Their interpretation has
+mostly not survived.
+
+\paragraph*{Five state families.} A run of 175 circuits on \code{ibm\_fez} gave $\beta=1.107\pm0.038$ for cluster states and
+$1.116\pm0.043$ for product states, with seven individual curves above 1 by more than $3\sigma$, and values below 1 for others \FIT{hw}. This
+contradicts the earlier statement that every platform gives $\beta<1$ (\D{29}). It would be wrong, however, to use the values above 1 as examples
+of a forbidden mixture. The table mixes two different definitions of the measured quantity (\D{38}). Both depend only on the
+populations in the measurement basis, so they cannot see entanglement (\D{39}). And the growth of these curves is described by energy
+relaxation and readout error alone, with one relaxation time, $T_1=8.9\pm1.1\,\mu$s, for all five families (\D{40}). The exponents describe
+the shape of a power of $1-\tfrac12e^{-t/T_1}$. The ``three regimes of decoherence set by the topology of entanglement'' are withdrawn.
+
+\paragraph*{Other exponents.} The gate-error exponent $\beta=0.852\pm0.028$ and the scaling law $\beta(n)=1.679\,n^{-0.844}$ for GHZ
+states are descriptive fits. Their goodness of fit was never reported curve by curve, and how the first was obtained
+from its 42-row table could not be traced. By Sec.~\ref{sec:certifies} they license no inference.
+
+\section{What is withdrawn}
+\label{sec:withdrawn}
+
+Table~\ref{tab:withdrawn} lists the claims of versions 1.0.0 to 2.2.0 that should no longer be used. It is not exhaustive: a claim of an earlier
+version that is not repeated in this paper is not endorsed by it. Lines of internal
+work that were never part of a deposited version are not listed. One item needs a sentence of proof.
+
+\begin{proposition}
+\label{prop:nogo}
+For Gaussian dephasing by noise of spectrum $S(\omega)=A\omega^{-\alpha}$, $0<\alpha<2$, under any pulse sequence with pulses at fixed fractions of $t$ whose filter function
+$g$ makes the integral converge~\cite{cywinski2008}, the coherence decays as $e^{-\Gamma(t)}$ with
+\begin{equation}
+\Gamma(t)=\int_0^\infty\!\frac{d\omega}{\omega^2}S(\omega)\,g(\omega t)
+=A\,t^{1+\alpha}\!\int_0^\infty\! u^{-2-\alpha}g(u)\,du .
+\end{equation}
+The exponent $1+\alpha$ does not depend on $g$ and is never below 1. \THM
+\end{proposition}
+
+The proof is the substitution $u=\omega t$. The programme's central relation $\beta=1-\alpha/2<1$, once presented as a theorem, can therefore not
+be derived this way for any such sequence. It is a postulate without a derivation (\D{9}, \D{27}).
+
+\begin{table*}[t]
+\caption{Claims of versions 1.0.0 to 2.2.0 that are withdrawn or reduced. The first row differs in kind from the others: simulated data were
+presented as observations or counted as validation.}
+\label{tab:withdrawn}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}}
+Claim & Status and reason & Register\\
+\colrule
+\rule{0pt}{2.5ex}\textbf{LIGO ringdowns give $\beta=0.931$} at $13.8\sigma$, $20.9\sigma$ or $12.5\sigma$; validation ``across five platforms'', $15.0\sigma$ combined
+ & \textbf{Retracted.} Simulated data (Sec.~\ref{sec:retraction}). Of the five platforms, only IBM was hardware & D49, D12, D26\\[3pt]
+Raw-data appendix: the ``Phase~21'' coherences, the ``Phase~26C'' exponents, the table of $\Lambda$ values, and $\beta=0.993\pm0.004$ for Mercury
+ & Withdrawn. The first two do not match the recorded data (for example $C=0.912$ printed for the three-qubit W state, $0.121$ recorded). No source was found for the others & D50\\[3pt]
+$\beta=1-\alpha/2$ as a theorem & Postulate. Unreachable by any filter function (Prop.~\ref{prop:nogo}) & D9, D27\\[3pt]
+``Every platform gives $\beta<1$''; ``$\beta\in[0.5,1]$'' & False on the programme's own data & D29, D30\\[3pt]
+Three decoherence regimes set by entanglement topology & Withdrawn. The run measured $T_1$ through two different observables that cannot see entanglement & D38--D40\\[3pt]
+A fitted $\beta<1$ indicates quantum behaviour or non-Markovianity & Withdrawn. It certifies that a classical mixture is possible (Theorem~\ref{thm:gate}) & D43\\[3pt]
+The BLP measure is positive for $\beta<0.8$ and follows from a fitted $\beta$ & Falsified by measurement (Sec.~\ref{sec:p31}) & D44\\[3pt]
+Echo refuted on 17 of 20 qubits; ``dephasing admits no positive rate density'' & 14 of 20, for one \emph{stationary} mixture; variation between circuits not excluded (Sec.~\ref{sec:drift}) & D51, D52\\[3pt]
+The ``empty cell'' as a decisive test of the framework & Withdrawn. The two measured channels differ in memory as well as in energy exchange. The proposed experiment is that of Refs.~\cite{Huelga1995,Huelga1997} & D47\\[3pt]
+$D+C=1$ as a conservation law; the M\"obius/Smith-chart identities as a result & Correct but empty: the first is a definition, the others are textbook changes of variable (Appendix~\ref{app:notation}) & D31\\[3pt]
+The asymmetry $\tanh(\hbar\omega/2k_BT)$ as a prediction & Detailed balance; a temperature crossover of this kind had been measured in Ref.~\cite{Quintana2017} & ---\\[3pt]
+The $\Lambda$ hierarchy, validated on 3,558 nuclei, 118 elements and 38 bonds & Since $\tau_PE_P=\hbar$, it is $\tau=\hbar/E$ rewritten. The energies are put in, so agreement with them tests nothing & ---\\[3pt]
+Gravity from decoherence: Einstein's equations, Mercury's perihelion, ``entropic duality'' & Not derived. The value for Mercury is the textbook formula of general relativity & ---\\[3pt]
+The ``anti-quantum'' law $D\bar D>0$ & The product of two positive numbers & ---\\[3pt]
+A spectral mode at 18~kHz & Below the resolution limit of its own data & D18\\[3pt]
+Planck-mass remnants as a dark-matter candidate; a minimum mass predicted by $\beta$ & Not a contribution: the candidate dates from Ref.~\cite{MacGibbon1987}. The ``prediction'' was normalised by construction & D32--D37\\[3pt]
+Programmed decoherence in biology (ECME) & Failed on 12 independent systems: $R^2=-0.39$, rank correlation $0.14$ & ---\\[3pt]
+Photosynthetic coherence time of 200--600~fs & Arithmetic error: the formula gives under 1~fs. The observed beats now have another explanation~\cite{Duan2017} & D48\\[3pt]
+Predictions for enzymes, microtubules and DNA & No derivation; not testable as stated & ---\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{What stays open}
+\label{sec:open}
+
+\paragraph*{The register.} Of its 52 entries, 20 are open (Table~\ref{tab:register}). Most concern parts of the framework that are withdrawn or no longer pursued, so
+nothing depends on settling them: \D{6}, \D{9}, \D{14}, \D{15}, \D{18}, \D{21}, \D{22}, \D{25}, \D{27}, \D{31}--\D{34} and \D{45}. Others
+would need data that were not kept or an experiment that will not be done: \D{30}, \D{38}, \D{39} and \D{41}. Two concern
+this paper directly: \D{43}, the goodness of fit of the older hardware fits, and \D{51}, the variation between circuits.
+
+\paragraph*{The echo experiment.} Section~\ref{sec:drift} describes it. It is the one measurement that would turn the main example of this
+paper into a result about the device.
+
+\paragraph*{The refuted autofluorescence files.} Section~\ref{sec:tcspc}: a matched control and a clean instrument response would be needed.
+
+\paragraph*{An untested prediction.} For a particle obeying a generalised Langevin equation with friction kernel
+$K(t)\propto t^{-\alpha_{\rm d}}$, the programme proposed
+\begin{equation}
+\beta=\frac{1+\alpha_{\rm d}}{2},\qquad 0<\alpha_{\rm d}\le1,
+\label{eq:t2}
+\end{equation}
+between the exponent $\alpha_{\rm d}$ of anomalous diffusion and the stretching exponent $\beta$ of relaxation in the same sample. It combines the
+noise spectrum of that equation with the postulate $\beta=1-\alpha/2$, which has no derivation (Sec.~\ref{sec:withdrawn}). It is a conjecture, not a consequence of the
+Langevin equation. It implies
+$\beta>\tfrac12$ for every subdiffusive system of this kind. The prediction fails if a pair measured independently on one sample deviates by more than
+$5\sigma$, or if a subdiffusive system has $\beta<\tfrac12$ excluded from $\tfrac12$ at $3\sigma$. By Sec.~\ref{sec:certifies}, both exponents
+must come with their goodness of fit. It has not been tested. I have not searched the literature for values, so that a test can still
+be blind. Earlier versions said that the existing literature would suffice; a survey of availability alone confirmed no
+usable pair, so that statement is withdrawn. Whoever is interested is welcome to it.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The programme set out to show that decoherence follows a universal stretched exponential. It did not show this. Its
+support outside the IBM hardware was simulated, its central relation has no derivation, and its
+fitted exponents were read without asking whether the fits were good.
+
+What survives is small. A stretched exponent below 1 says that a classical mixture is possible, and nothing more. The mixture can be tested directly, without a
+fit, with error bars and a matched control. On one processor the test finds that echo curves are not a single stationary mixture,
+and the control speaks against relaxation as the reason. It also shows how easily such a result can be over-read when each
+point of a curve is a separate run.
+
+Two practical rules follow, and both were learned by breaking them. Trace every data file to what produced it before
+building on it. And make the control cover the quantity you intend to interpret.
+
+This is the last version. The programme is closed.
