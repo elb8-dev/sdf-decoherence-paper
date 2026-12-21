@@ -2,6 +2,11 @@
 
 ### One Möbius Coordinate for Decoherence, Entropy and Extractable Work
 
+> **Closing version in preparation (v3.0.0).** The PDFs of v1.0.0–v2.2.0 are no longer in
+> this tree. They are superseded, not deleted: each stays in its Zenodo record and in this
+> repository's history at its tag. The closing version will state what survives, list
+> everything withdrawn, and replace this README.
+
 > **v2.1.0 — the criterion, measured.** Adds the experiment the programme lacked: the
 > criterion applied *directly* to a real decay curve, without fitting. On one device it
 > answers differently in two channels of the same qubit, and it withdraws a way of reading
@@ -69,8 +74,6 @@ I establish that the degradation functional $D(\gamma) = L[1 - \exp(-(\gamma/\ta
 
 ```
 sdf-decoherence-paper/
-├── paper/
-│   └── SDF_Universal_Decoherence_Becerra_Daly.pdf   # Full manuscript (40 pp)
 ├── data/
 │   ├── ibm_quantum_fits.csv           # IBM Quantum hardware (42 configurations)
 │   ├── ligo_ringdown_38events.csv     # LIGO GWTC-1/2/3 ringdown (38 BBH events)
